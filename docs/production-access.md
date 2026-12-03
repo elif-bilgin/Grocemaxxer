@@ -69,9 +69,37 @@ one of them reads as evasive.
 
 ## Part 2 — About your app
 
-Reuse the answers already drafted in `docs/play-store-testing.md`: target
-audience, value proposition, and install estimate. They do not depend on the
-test and have not changed.
+Also capped at **300 characters** per box. These do not depend on the closed
+test, so they were answerable before it ran.
+
+**Who is the intended audience of your app?** [284]
+
+> Adults who do their own grocery shopping, particularly in large supermarkets
+> where the walk between departments is long enough that doubling back wastes
+> real time. Not directed at children. There is no account and no data
+> collection, so nothing is personalised, targeted or age-gated.
+
+**Describe how your app provides value to users** [293]
+
+> A list comes out in the order you thought of things, not the order the shop
+> is laid out in, so you criss-cross the store. GroceMaxxer groups items by
+> department and orders those departments into one walk, adjusted per store. It
+> runs entirely offline, so it still works in shops with no signal.
+
+**How many installs do you expect in your first year?**
+
+> 0 - 10K
+
+Two things these answers are doing. The audience box ends on the absence of an
+account and of data collection because this section is also read against the
+Data Safety declaration and the target-audience settings, and it corroborates
+both. The value box leads with the problem rather than the mechanism: "groups
+items by aisle" describes the app, "you criss-cross the store" describes
+something the reviewer recognises from their own shopping.
+
+The install estimate is the lowest band on offer, which is the honest answer
+for a free app with no marketing. It is not public and does not affect the
+listing, but a bigger number would sit badly beside a 13-tester closed test.
 
 ## Part 3 — About your production readiness
 
