@@ -162,3 +162,40 @@ catch them:
 - **Content rating and target audience** must match what the app actually is.
 - **Third-party names in the listing.** See the note in
   `docs/store-listing.md` about naming supermarket chains.
+
+## After production access is granted
+
+Approval does not publish anything. It is a property of the developer account,
+not of the app: it unlocks the Production track, and that is all. The app then
+faces a second, separate gate -- the ordinary app review that every release
+goes through. Google quotes up to about seven days, and a first production
+review tends to run longer than the updates that follow.
+
+Once that clears and you publish, the listing goes live. Expect a few hours
+before the app is searchable by name; the direct link works sooner. An app
+that cannot be found in search an hour after publishing is not a problem yet.
+
+The steps, in order:
+
+1. **Create the production release.** Promote a build already on the closed
+   track rather than uploading a new one where you can. It is a binary your
+   testers have exercised, which is worth more than being a few commits newer.
+2. **Choose countries.** Set separately from closed testing, which ran in
+   three. Production is where you decide the real distribution, so do not click
+   past this screen.
+3. **Set a staged rollout.** Start at something like 20% and raise it. A staged
+   rollout is the only mechanism that lets you halt a bad release before it
+   reaches everyone who would install it.
+4. **Submit, and wait for review.**
+
+Afterwards:
+
+- The closed track keeps working. Run changes through it before promoting them
+  to production; that is what it is for, and it costs nothing now that the
+  tester requirement is behind you.
+- `versionCode` still has to climb on every upload, production and closed test
+  alike. See the note in `androidApp/build.gradle.kts`.
+- Free is permanent. An app published free cannot later be sold for money.
+- The target API level deadline now applies to a live app. Play raises the bar
+  each August; missing it makes the app invisible to new devices rather than
+  removing it.
