@@ -34,39 +34,38 @@ and nothing in this application depends on it.
 
 ## Part 1 — About your closed test
 
+Every free-text box in this section caps at **300 characters**, so these are
+written to fit. Counts are in brackets; re-check them if you edit.
+
+**How did you recruit users for your closed test?** [291]
+
+> Friends and family who shop for groceries and use Android. I asked them
+> directly, collected their Google account addresses, added them to the closed
+> track and sent the opt-in link. No paid testing provider. 13 opted in, one
+> above the 12 required so a single dropout wouldn't reset the count.
+
 **How easy was it to recruit testers?**
 
-> Straightforward. 13 testers came from my own network, and a grocery list app
-> needs no explanation to get someone to try it. The harder part was not
-> recruiting but retention: Google counts testers continuously, so I recruited
-> above the minimum deliberately so that one person changing phones or Google
-> accounts would not reset the count for everyone.
+> Easy
 
-**Did testers use all of your app's features?**
+**Describe the engagement you received from testers** [283]
 
-> Yes, and the feedback shows which: the list screen and its scrolling, the
-> store selector and per-store ordering, the welcome screen, and the catalogue
-> when adding items. Testers shopped with it in real supermarkets, which is the
-> only way to judge whether the aisle ordering actually matches a shop — the
-> thing the app exists to do and the one thing I cannot test alone.
+> They used it for real shopping trips, which covered the whole app: adding
+> items by typing and by aisle, switching store layouts, checking off in the
+> shop, and sharing lists. Usage matched real users because it was real use.
+> One surprise: Z Flip owners shopped from the cover display.
 
-**Did their usage match what you expect from real users?**
+**Provide a summary of the feedback that you received from testers** [283]
 
-> Largely, with two surprises. First, Galaxy Z Flip owners wanted to use the app
-> on the cover display while pushing a trolley, which I had not anticipated at
-> all and which became a separate purpose-built screen. Second, testers were
-> more vocal about motion and polish — jank when switching stores, the absence
-> of a bounce at the end of a list, a static welcome screen — than about
-> features. That told me the core list flow was already doing its job, and that
-> the app felt unfinished in ways I had stopped noticing.
+> Collected by direct message and Play Console's testing feedback. Four
+> requests came back: support more supermarket chains; fix the animation jank
+> when switching stores; add a bounce at the ends of list scrolling; animate
+> the start screen. All four shipped to testers during the test.
 
-**What feedback did you receive, and how did you collect it?**
-
-> Directly from testers, by message, plus Play Console's testing feedback
-> channel. Four substantive requests came back: support more supermarket
-> chains; fix the animation jank when switching stores and while scrolling; add
-> a bounce at the ends of list scrolling; and animate the starting screen,
-> which testers found flat compared with the rest of the app.
+The engagement box asks three things at once — whether testers used every
+feature, whether their usage looked like real use, and where it differed. The
+answer above covers all three in that order, because a box that silently drops
+one of them reads as evasive.
 
 ## Part 2 — About your app
 
