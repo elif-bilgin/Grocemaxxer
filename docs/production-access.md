@@ -103,34 +103,29 @@ listing, but a bigger number would sit badly beside a 13-tester closed test.
 
 ## Part 3 — About your production readiness
 
-**What did you change as a result of the closed test?**
+Two boxes, **300 characters** each.
 
-> Every request that came back was addressed and released to testers during the
-> test, so each change was used by the people who asked for it.
->
-> Costco was added after a request for wider store coverage, once I had checked
-> that its layout is consistent enough across branches to be worth shipping as a
-> single ordering. The reported jank when switching stores was traced to two
-> lists reordering at once; it is now hidden behind a brief fade, and the store
-> row returns to the start so the current selection stays visible. A rubber-band
-> bounce was added at the ends of the list, which surfaced a further bug where
-> the bounce fired about a second late after a fling, fixed in the same release.
-> The starting screen, which testers found flat beside the rest of the app, now
-> has the basket and wordmark drop in and settle when the app cold-starts.
->
-> Earlier in the test, Galaxy Z Flip owners asked to shop from the cover
-> display, so that is now its own design rather than the phone layout scaled
-> down.
+**What changes did you make to your app based on what you learned during your
+closed test?** [297]
 
-**How did you decide your app was ready for production?**
+> All four tester requests shipped during the test: Costco added for wider
+> store coverage; the store-switch animation that was causing jank replaced
+> with a fade; a bounce added at the ends of list scrolling; the flat start
+> screen animated. Z Flip owners also got a purpose-built cover-screen layout.
 
-> Every issue testers raised is resolved, released, and has since been used by
-> the testers who raised it without further complaint. No tester reported a
-> crash or a broken screen, and the feature the app exists for — aisle ordering matching the real
-> shop — was confirmed in actual supermarkets by people who were not me. The
-> app collects no data, requests no permissions and has no network access, so
-> the usual production risks around privacy and backend reliability do not
-> apply: there is no account to lose and no server to go down.
+**How did you decide that your app is ready for production?** [298]
+
+> Every issue testers raised is fixed, released, and has been in use since
+> without further complaint. Nobody reported a crash or a broken screen, and
+> the aisle ordering was confirmed against real supermarkets by people other
+> than me. With no account and no network, there is no backend that can fail.
+
+This is the section that separates a real closed test from a box-ticking one,
+so the first box names all four changes rather than saying feedback was acted
+on. The second leans on the one thing that could not be checked alone --
+whether the aisle ordering matches an actual shop, which needs someone else
+standing in one -- and ends on the absence of an account or network, because
+most production-readiness risk is backend risk and there is none here.
 
 ## Before you submit
 
