@@ -70,9 +70,13 @@ Something like this, adapted. The last paragraph is the one that matters.
 > you, anything that crashes. Reply here, or use "Send feedback" inside the
 > Play Store listing.
 >
-> **Please stay in the testing programme for at least 14 days.** Google counts
-> testers continuously, so if you leave early the clock restarts for everyone.
-> After that you're welcome to keep the app or remove it.
+> **Two asks, and the second is the one that matters.** Please stay in the
+> programme for at least 14 days -- Google counts testers continuously, so
+> leaving early restarts the clock for everyone. And please actually use it:
+> take it to the shop on your normal weekly run, and open it when you are
+> building the list beforehand. Google can see how much the app is used during
+> the test, and an app that is installed but not opened is the thing that gets
+> an application turned down.
 
 ## What to ask testers to exercise
 
@@ -199,3 +203,38 @@ Afterwards:
 - The target API level deadline now applies to a live app. Play raises the bar
   each August; missing it makes the app invisible to new devices rather than
   removing it.
+
+## Engagement is the thing being measured
+
+The first application for production access was refused, with the reasons given
+as testers not being engaged during the closed test, and best practices around
+gathering and acting on feedback not being followed. Worth recording precisely,
+because the application text was not the problem.
+
+Google reads the closed track's own telemetry: how many testers installed the
+app, how often they opened it, and whether that held across the fourteen days.
+The form is corroboration for that record, not a substitute. Thirteen opt-ins
+satisfies the counter and still fails this review if those thirteen installed
+the app and then left it alone. An opted-in tester and an engaged tester are
+different things, and only the first one is visible in the tester count.
+
+So the next window is not a waiting exercise. It needs:
+
+- **More testers than the minimum.** Fifteen to twenty, so that the handful who
+  lose interest do not take the whole result down with them.
+- **Repeated real use.** The ask is a weekly shop, not an install. Say so
+  directly, and say why, as the invitation above now does.
+- **Updates shipped during the window**, each one visibly answering something a
+  tester said, with release notes that name it. "Acting on user feedback through
+  updates" is quoted in the refusal; shipping mid-window is how that becomes
+  visible rather than merely claimed.
+- **Written feedback kept as it arrives**, with what was done about it.
+
+Two things to avoid, both of which happened in the first attempt and are visible
+on the track:
+
+- A release that ships a binary already published under an earlier release.
+  Reusing a version code makes a release that changed nothing, and the history
+  shows it.
+- A release entry carrying no bundle at all, which is what a rejected upload
+  leaves behind.
