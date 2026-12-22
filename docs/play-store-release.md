@@ -83,21 +83,39 @@ files, so the requirement applies.
 
 Both halves of it should already hold: AGP 8.5.1 and above align uncompressed
 shared libraries at packaging time (this project is on 8.10.1), and the
-AndroidX SQLite artifacts have been built 16 KB-aligned since 2.5.0. Confirm
-it rather than assume it, once, before the first upload — a failure here is
-rejected at upload time:
+AndroidX SQLite artifacts have been built 16 KB-aligned since 2.5.0.
+
+**This has now been checked, on the release APK for version code 6.** The APK
+carries twelve native libraries, three each for arm64-v8a, armeabi-v7a, x86 and
+x86_64. All six 64-bit ones -- `libsqliteJni.so`, `libdatastore_shared_counter.so`
+and `libandroidx.graphics.path.so` -- report a LOAD alignment of `0x4000`, which
+is the 16 KB the rule asks for. The 32-bit ones are out of scope, since the
+requirement covers 64-bit devices.
+
+Re-run it after any dependency bump that changes a native library. The NDK
+recipe below works, but this project needs an NDK for nothing else; reading the
+ELF program headers directly answers the same question with nothing installed:
 
 ```
-./gradlew :androidApp:assembleRelease
-unzip -o androidApp/build/outputs/apk/release/androidApp-release.apk -d /tmp/gm-apk
-find /tmp/gm-apk/lib -name '*.so' -print -exec \
-  "$ANDROID_HOME"/ndk/*/toolchains/llvm/prebuilt/*/bin/llvm-readelf -l {} \; \
-  | grep -E '\.so$|LOAD'
+unzip -o androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk -d /tmp/gm-apk
+python3 - /tmp/gm-apk <<'EOF'
+import sys, struct, glob, os
+for p in sorted(glob.glob(os.path.join(sys.argv[1], 'lib', '**', '*.so'), recursive=True)):
+    d = open(p, 'rb').read()
+    if d[:4] != b'\x7fELF' or d[4] != 2:      # 64-bit ELF only
+        continue
+    off = struct.unpack_from('<Q', d, 0x20)[0]
+    size = struct.unpack_from('<H', d, 0x36)[0]
+    num = struct.unpack_from('<H', d, 0x38)[0]
+    loads = [struct.unpack_from('<Q', d, off + i * size + 48)[0] for i in range(num)
+             if struct.unpack_from('<I', d, off + i * size)[0] == 1]
+    worst = min(loads)
+    print('PASS' if worst >= 16384 else 'FAIL', os.path.relpath(p, sys.argv[1]), hex(worst))
+EOF
 ```
 
-Every `LOAD` segment must show an alignment of `0x4000` (16 KB) or larger;
-`0x1000` (4 KB) is the failing case. Android Studio's APK Analyzer reports the
-same thing with a warning banner if you would rather not run the command.
+Every LOAD segment must report `0x4000` (16 KB) or larger; `0x1000` (4 KB) is
+the failing case.
 
 If a library ever does fail this check, the fix is to upgrade that dependency
 to a 16 KB-aligned release — never to lower `targetSdk`.
