@@ -4,8 +4,14 @@ package com.grocemaxxer.shared
  * A section (aisle/department) of a typical supermarket, ordered by [order]
  * to match a low-backtracking walking path through the store: floral and
  * produce near the entrance, bakery, perimeter departments (deli, meat,
- * dairy), then frozen, then the center aisles, then personal care /
- * pharmacy / household, ending at checkout-adjacent items.
+ * dairy), then the center aisles, then personal care / pharmacy / household,
+ * and frozen last.
+ *
+ * Frozen goes at the end for the same reason every named store in [Store]
+ * puts it there: anything picked up before the dry aisles spends the rest of
+ * the trip thawing in the trolley. This order is also what [Store.DEFAULT]
+ * walks, so the generic store follows the same rule as the named ones rather
+ * than its own.
  */
 enum class StoreSection(val displayName: String, val order: Int) {
     FLORAL("Flowers & Plants", 0),
@@ -14,17 +20,17 @@ enum class StoreSection(val displayName: String, val order: Int) {
     DELI("Deli", 3),
     MEAT_SEAFOOD("Meat & Seafood", 4),
     DAIRY_EGGS("Dairy & Eggs", 5),
-    FROZEN("Frozen", 6),
-    PANTRY_CANNED("Pantry & Canned Goods", 7),
-    BREAKFAST_CEREAL("Breakfast & Cereal", 8),
-    BAKING("Baking Supplies", 9),
-    SNACKS("Snacks & Candy", 10),
-    BEVERAGES("Beverages", 11),
-    CONDIMENTS_SAUCES("Condiments & Sauces", 12),
-    INTERNATIONAL("International Foods", 13),
-    PERSONAL_CARE("Personal Care & Beauty", 14),
-    PHARMACY("Pharmacy & Wellness", 15),
-    HOUSEHOLD("Household & Cleaning", 16),
-    PET("Pet Supplies", 17),
+    PANTRY_CANNED("Pantry & Canned Goods", 6),
+    BREAKFAST_CEREAL("Breakfast & Cereal", 7),
+    BAKING("Baking Supplies", 8),
+    SNACKS("Snacks & Candy", 9),
+    BEVERAGES("Beverages", 10),
+    CONDIMENTS_SAUCES("Condiments & Sauces", 11),
+    INTERNATIONAL("International Foods", 12),
+    PERSONAL_CARE("Personal Care & Beauty", 13),
+    PHARMACY("Pharmacy & Wellness", 14),
+    HOUSEHOLD("Household & Cleaning", 15),
+    PET("Pet Supplies", 16),
+    FROZEN("Frozen", 17),
     OTHER("Other", 18),
 }

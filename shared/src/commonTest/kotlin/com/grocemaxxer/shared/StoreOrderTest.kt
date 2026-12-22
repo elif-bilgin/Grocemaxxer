@@ -59,6 +59,64 @@ class StoreOrderTest {
         )
     }
 
+    /**
+     * A tester asked whether the generic fallback is a real walk or a plausible
+     * looking one. Frozen was the giveaway: it used to sit seventh of nineteen,
+     * so a generic-store shopper carried ice cream past eleven more departments.
+     */
+    @Test
+    fun everyStoreIncludingGenericCollectsFrozenAfterTheDryAisles() {
+        for (store in Store.entries) {
+            val walk = StoreSection.entries.sortedBy { sectionRank(store, it) }
+            assertTrue(
+                walk.indexOf(StoreSection.FROZEN) > walk.indexOf(StoreSection.PANTRY_CANNED),
+                "$store sends frozen food round the dry aisles",
+            )
+        }
+    }
+
+    @Test
+    fun genericWalkEndsOnFrozen() {
+        val items = listOf(item("apples"), item("ice cream"), item("pasta"), item("milk"))
+        val sections = GroceryListOrganizer.organize(items, Store.DEFAULT).map { it.section }
+
+        assertEquals(StoreSection.FROZEN, sections.last())
+    }
+
+    /**
+     * Remembering the milk halfway round must not rewrite the rest of the trip:
+     * the departments still to come have to stay in the order the shopper was
+     * already walking, with the new one slotted into its own place.
+     */
+    @Test
+    fun addingAnItemMidShopDoesNotReorderTheRemainingWalk() {
+        val before = listOf(item("apples"), item("pasta"), item("chicken breast"), item("ice cream"))
+        val sectionsBefore = GroceryListOrganizer.organize(before, Store.SAFEWAY).map { it.section }
+
+        val sectionsAfter = GroceryListOrganizer
+            .organize(before + item("milk"), Store.SAFEWAY)
+            .map { it.section }
+
+        assertEquals(
+            sectionsBefore,
+            sectionsAfter.filter { it in sectionsBefore },
+            "departments already on the walk must keep their order",
+        )
+        assertTrue(StoreSection.DAIRY_EGGS in sectionsAfter, "the new item's department must appear")
+    }
+
+    /** Checking things off reorders within a department, never the departments. */
+    @Test
+    fun checkingItemsOffDoesNotReorderDepartments() {
+        val items = listOf(item("apples"), item("pasta"), item("milk"), item("ice cream"))
+        val before = GroceryListOrganizer.organize(items, Store.TARGET).map { it.section }
+
+        val halfDone = items.map { it.copy(isChecked = it.name in setOf("pasta", "apples")) }
+        val after = GroceryListOrganizer.organize(halfDone, Store.TARGET).map { it.section }
+
+        assertEquals(before, after)
+    }
+
     @Test
     fun everyStoreRanksEverySectionUniquely() {
         for (store in Store.entries) {
