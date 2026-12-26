@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
@@ -118,6 +119,7 @@ internal fun MainScreen(
     var searchQuery by remember { mutableStateOf("") }
     var showAddSheet by remember { mutableStateOf(false) }
     var showSettingsSheet by remember { mutableStateOf(false) }
+    var showReportSheet by remember { mutableStateOf(false) }
     var overflowExpanded by remember { mutableStateOf(false) }
     var archiveExpanded by remember { mutableStateOf(false) }
     var showCompletion by remember { mutableStateOf(false) }
@@ -254,6 +256,16 @@ internal fun MainScreen(
                                 expanded = overflowExpanded,
                                 onDismissRequest = { overflowExpanded = false },
                             ) {
+                                DropdownMenuItem(
+                                    text = { Text("Report a wrong aisle") },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.Place, contentDescription = null)
+                                    },
+                                    onClick = {
+                                        overflowExpanded = false
+                                        showReportSheet = true
+                                    },
+                                )
                                 DropdownMenuItem(
                                     text = { Text("Settings") },
                                     leadingIcon = {
@@ -419,6 +431,15 @@ internal fun MainScreen(
             onQuickAdd = { name, section ->
                 scope.launch { repository.addItems(name, section) }
             },
+        )
+    }
+
+    if (showReportSheet) {
+        ReportAisleSheet(
+            items = items,
+            store = settings.store,
+            dateLabel = shortDateLabel(dateIso),
+            onDismiss = { showReportSheet = false },
         )
     }
 
